@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Pathfinder · HYPHA concepts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Fragment+Mono&display=swap" rel="stylesheet">
+<script src="hypha-data.js"></script>
+<style>
+html{scroll-behavior:smooth}*{box-sizing:border-box}
+body{margin:0;background:#101216;color:#e9ebee;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#6fd6d2;text-decoration:none}a:hover{color:#e9ebee}
+input,textarea,button{font:inherit;color:inherit}
+</style>
+</helmet>
+<div style="min-height:100vh">
+  <nav style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px clamp(16px,3vw,40px);border-bottom:1px solid #2a2e36">
+    <a href="#top" style="color:#e9ebee;font-weight:700;font-stretch:115%;letter-spacing:.02em">TKT, Inc</a>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;font-family:'Fragment Mono',monospace;font-size:12px">
+      <a href="#atlas" onClick="{{ goHome }}" style="color:#9aa0a9" style-hover="color:#e9ebee">Home</a>
+      <a href="#atlas" onClick="{{ goVision }}" style="color:#9aa0a9" style-hover="color:#e9ebee">The HYPHA Vision</a>
+      <a href="#atlas" onClick="{{ goPapers }}" style="color:#9aa0a9" style-hover="color:#e9ebee">White Papers</a>
+      <a href="#atlas" onClick="{{ goCompany }}" style="color:#9aa0a9" style-hover="color:#e9ebee">About TKT, Inc.</a>
+      <a href="#contact" style="color:#6fd6d2">Contact</a>
+    </div>
+  </nav>
+
+  <header id="top" style="padding:clamp(48px,8vw,100px) clamp(16px,3vw,40px) 40px;max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <span style="font-family:'Fragment Mono',monospace;font-size:13px;color:#6fd6d2">HYPHA · Distributed Compute for the Real World</span>
+      <h1 style="margin:0;font-size:clamp(44px,7vw,104px);line-height:.92;font-weight:800;font-stretch:72%;letter-spacing:-0.01em;text-transform:uppercase;max-width:1100px">A practical, low cost path to distributed autonomy.</h1>
+      <p style="margin:0;font-size:19px;line-height:1.5;color:#9aa0a9;max-width:640px">Tell us about your environment. Every piece of HYPHA below re-sorts so the most relevant facts, results and white papers rise to the top.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <span style="font-family:'Fragment Mono',monospace;font-size:11px;color:#9aa0a9;text-transform:uppercase;letter-spacing:.1em">My environment</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <sc-for list="{{ profile }}" as="t" hint-placeholder-count="8">
+          <button onClick="{{ t.onClick }}" style="cursor:pointer;border-radius:999px;padding:10px 16px;font-size:15px;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }};transition:all .2s">{{ t.mark }} {{ t.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </header>
+
+  <section id="atlas" style="max-width:1440px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 80px;display:flex;flex-direction:column;gap:20px">
+    <div style="position:sticky;top:0;z-index:5;background:#101216;padding:14px 0;border-bottom:1px solid #2a2e36;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;gap:4px;flex-wrap:wrap">
+        <sc-for list="{{ types }}" as="t" hint-placeholder-count="6">
+          <button onClick="{{ t.onClick }}" style="cursor:pointer;border:0;padding:8px 14px;font-family:'Fragment Mono',monospace;font-size:12px;background:{{ t.bg }};color:{{ t.fg }}">{{ t.label }} <span style="opacity:.6">{{ t.count }}</span></button>
+        </sc-for>
+      </div>
+      <span style="font-family:'Fragment Mono',monospace;font-size:12px;color:#9aa0a9">{{ summary }}</span>
+    </div>
+    <div ref="{{ gridRef }}" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px">
+      <sc-for list="{{ cards }}" as="c" hint-placeholder-count="12">
+        <button data-card="{{ c.id }}" onClick="{{ c.onClick }}" style="cursor:pointer;text-align:left;border:1px solid {{ c.border }};background:#181b21;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:220px;opacity:{{ c.opacity }};transition:opacity .3s,border-color .3s,background .2s" style-hover="background:#1f232b">
+          <div style="display:flex;justify-content:space-between;gap:8px;font-family:'Fragment Mono',monospace;font-size:11px;color:#9aa0a9;width:100%"><span style="text-transform:uppercase;letter-spacing:.08em;color:{{ c.typeColor }}">{{ c.typeLabel }}</span><span>{{ c.score }}</span></div>
+          <sc-if value="{{ c.fig }}" hint-placeholder-val="{{ false }}"><span style="font-size:clamp(34px,3.4vw,46px);font-weight:800;font-stretch:72%;line-height:1;color:#6fd6d2">{{ c.fig }}</span></sc-if>
+          <h3 style="margin:0;font-size:20px;font-weight:600;line-height:1.2;font-stretch:95%">{{ c.title }}</h3>
+          <p style="margin:0;font-size:14px;line-height:1.5;color:#9aa0a9">{{ c.preview }}</p>
+          <div style="margin-top:auto;display:flex;gap:6px;flex-wrap:wrap">
+            <sc-for list="{{ c.matches }}" as="m" hint-placeholder-count="0"><span style="font-family:'Fragment Mono',monospace;font-size:10px;padding:3px 8px;border-radius:999px;background:#6fd6d2;color:#101216">{{ m }}</span></sc-for>
+          </div>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+
+  <sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ close }}" style="position:fixed;inset:0;background:#000a;z-index:20"></div>
+    <aside style="position:fixed;top:0;right:0;bottom:0;width:min(100%,560px);background:#181b21;border-left:1px solid #2a2e36;z-index:21;overflow:auto;padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-family:'Fragment Mono',monospace;font-size:12px"><span style="color:#6fd6d2;text-transform:uppercase;letter-spacing:.08em">{{ open.typeLabel }}</span><button onClick="{{ close }}" style="cursor:pointer;border:1px solid #2a2e36;background:transparent;padding:6px 12px">close ✕</button></div>
+      <sc-if value="{{ open.fig }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:72px;font-weight:800;font-stretch:72%;line-height:.9;color:#6fd6d2">{{ open.fig }}</span><span style="font-family:'Fragment Mono',monospace;font-size:12px;color:#9aa0a9">{{ open.cap }}</span></div></sc-if>
+      <h2 style="margin:0;font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.1;font-stretch:90%">{{ open.title }}</h2>
+      <sc-if value="{{ open.sub }}" hint-placeholder-val="{{ false }}"><span style="font-size:17px;font-weight:600;color:#9aa0a9">{{ open.sub }}</span></sc-if>
+      <sc-for list="{{ open.paras }}" as="p" hint-placeholder-count="1"><p style="margin:0;font-size:17px;line-height:1.65">{{ p }}</p></sc-for>
+      <sc-if value="{{ open.isOS }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ os }}" as="o" hint-placeholder-count="7"><span style="font-family:'Fragment Mono',monospace;font-size:12px;padding:5px 10px;border:1px solid #6fd6d2;color:#6fd6d2;border-radius:999px">{{ o }}</span></sc-for></div></sc-if>
+      <sc-if value="{{ open.url }}" hint-placeholder-val="{{ false }}"><a href="{{ open.url }}" target="{{ open.target }}" onClick="{{ close }}" style="align-self:flex-start;background:#6fd6d2;color:#101216;padding:12px 18px;font-weight:600">{{ open.linkLabel }}</a></sc-if>
+      <div style="margin-top:auto;padding-top:20px;border-top:1px solid #2a2e36;display:flex;justify-content:space-between;gap:12px">
+        <button onClick="{{ prev }}" style="cursor:pointer;border:1px solid #2a2e36;background:transparent;padding:8px 14px;font-family:'Fragment Mono',monospace;font-size:12px">← previous</button>
+        <button onClick="{{ next }}" style="cursor:pointer;border:1px solid #2a2e36;background:transparent;padding:8px 14px;font-family:'Fragment Mono',monospace;font-size:12px">next →</button>
+      </div>
+    </aside>
+  </sc-if>
+
+  <section id="contact" style="border-top:1px solid #2a2e36;padding:80px clamp(16px,3vw,40px)">
+    <div style="max-width:1440px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px">
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <h2 style="margin:0;font-size:clamp(34px,4.6vw,60px);line-height:.95;font-weight:800;font-stretch:72%;text-transform:uppercase">Reach out for consultations, partnerships, or support with our services.</h2>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:18px">
+          <span><span style="font-family:'Fragment Mono',monospace;font-size:12px;color:#9aa0a9">Telephone: </span><a href="tel:+18049642629">1 (804) 964-2629</a></span>
+          <span><span style="font-family:'Fragment Mono',monospace;font-size:12px;color:#9aa0a9">E-mail: </span><a href="mailto:info@tktconnect.net">info@tktconnect.net</a></span>
+          <span><span style="font-family:'Fragment Mono',monospace;font-size:12px;color:#9aa0a9">Location: </span>Danville, Virginia</span>
+        </div>
+        <sc-if value="{{ hasTags }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-family:'Fragment Mono',monospace;font-size:12px;color:#6fd6d2">Your selected environment — mention it in your message: {{ tagLine }}</p></sc-if>
+      </div>
+      <div style="background:#181b21;border:1px solid #2a2e36;padding:28px">
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:22px;color:#6fd6d2">Your email app should open with your message. Press send there to finish.</p></sc-if>
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ onSubmit }}" noValidate="{{ true }}" style="display:flex;flex-direction:column;gap:16px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-family:'Fragment Mono',monospace;font-size:12px;color:#9aa0a9">Name*<input value="{{ form.name }}" onChange="{{ onName }}" style="background:#101216;border:1px solid #2a2e36;padding:12px;font-family:'Archivo',sans-serif;font-size:16px;color:#e9ebee;outline:none" style-focus="border-color:#6fd6d2"><span style="color:#f28b82">{{ errors.name }}</span></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-family:'Fragment Mono',monospace;font-size:12px;color:#9aa0a9">E-mail*<input value="{{ form.email }}" onChange="{{ onEmail }}" style="background:#101216;border:1px solid #2a2e36;padding:12px;font-family:'Archivo',sans-serif;font-size:16px;color:#e9ebee;outline:none" style-focus="border-color:#6fd6d2"><span style="color:#f28b82">{{ errors.email }}</span></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-family:'Fragment Mono',monospace;font-size:12px;color:#9aa0a9">Message*<textarea value="{{ form.message }}" onChange="{{ onMessage }}" rows="4" style="background:#101216;border:1px solid #2a2e36;padding:12px;font-family:'Archivo',sans-serif;font-size:16px;color:#e9ebee;outline:none;resize:vertical" style-focus="border-color:#6fd6d2"></textarea><span style="color:#f28b82">{{ errors.message }}</span></label>
+            <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:#9aa0a9;cursor:pointer"><input type="checkbox" checked="{{ form.consent }}" onChange="{{ onConsent }}" style="accent-color:#6fd6d2;margin-top:3px"><span>I hereby agree that this data will be stored and processed for the purpose of establishing contact. I am aware that I can revoke my consent at any time.* <span style="color:#f28b82">{{ errors.consent }}</span></span></label>
+            <sc-if value="{{ showSummary }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:#f28b82">* Please fill in all the required fields.</span></sc-if>
+            <button type="submit" style="align-self:flex-start;cursor:pointer;background:#6fd6d2;color:#101216;border:0;padding:13px 26px;font-weight:700" style-hover="background:#e9ebee">Send</button>
+          </form>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid #2a2e36;padding:20px clamp(16px,3vw,40px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'Fragment Mono',monospace;font-size:12px;color:#9aa0a9">
+    <span>©Copyright. All rights reserved. Patent Pending.</span>
+    <a href="https://www.tktconnect.net/privacy-policy/" target="_blank" style="color:#9aa0a9" style-hover="color:#e9ebee">Privacy Policy</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { tags: [], type: 'all', open: null,
+    form: { name: '', email: '', message: '', consent: false }, errors: { name: '', email: '', message: '', consent: '' }, sent: false, tried: false };
+  gridRef = (el) => { if (el) this._grid = el; };
+  TAGS = [['legacy', 'COBOL & legacy batch'], ['onprem', 'On-premise or air-gapped'], ['ai', 'AI model inference'], ['mixed', 'Mixed hardware & operating systems'], ['science', 'Scientific data'], ['legal', 'Legal & document corpora'], ['analytics', 'Tabular analytics'], ['sovereignty', 'Data sovereignty & security']];
+  TYPES = [['all', 'All'], ['basics', 'Home'], ['vision', 'The HYPHA Vision'], ['proof', 'Verified results'], ['papers', 'White papers'], ['company', 'About TKT, Inc.']];
+  componentDidMount() { if (!window.HYPHA_DATA) this._w = setInterval(() => { if (window.HYPHA_DATA) { clearInterval(this._w); this._cards = null; this.forceUpdate(); } }, 50); }
+  componentWillUnmount() { clearInterval(this._w); }
+  buildCards() {
+    const D = window.HYPHA_DATA; if (!D) return [];
+    const C = D.copy, out = [], add = (o) => out.push(Object.assign({ id: 'c' + out.length, tags: [], paras: [] }, o));
+    add({ type: 'basics', title: C.homeTitle, paras: [C.homeSub, C.homeLine], tags: ['mixed'] });
+    add({ type: 'basics', title: 'What is a hypha?', paras: [C.hyphaDef], tags: ['science'] });
+    add({ type: 'basics', title: 'What is HYPHA?', paras: [C.engineDef], tags: ['mixed', 'onprem'] });
+    add({ type: 'basics', title: C.futureTitle, paras: [C.future], tags: ['legacy', 'mixed', 'analytics'] });
+    add({ type: 'basics', title: 'Biomimetic Design', paras: [C.biomimetic] });
+    add({ type: 'basics', title: 'Scalable Architecture', paras: [C.scalable], tags: ['mixed'] });
+    add({ type: 'basics', title: C.experienceTitle, paras: [C.experience], url: '#contact', linkLabel: 'Get Started' });
+    add({ type: 'vision', title: C.visionTitle, paras: [C.visionLine, C.vision], tags: ['sovereignty', 'onprem', 'mixed'] });
+    D.does.forEach(d => add({ type: 'vision', kind: 'What HYPHA Does', title: d.text, paras: [d.text], tags: d.tags }));
+    add({ type: 'vision', title: 'Why HYPHA Matters', paras: D.why, tags: ['legacy', 'onprem'] });
+    add({ type: 'vision', title: C.statement, paras: [C.statement], tags: ['mixed'] });
+    D.pillars.forEach(p => add({ type: 'vision', kind: 'Capability', title: p.k, paras: [p.body], tags: p.tags, isOS: p.k === 'OS Independent' }));
+    D.results.forEach(r => add({ type: 'proof', kind: 'Verified result', title: r.k, fig: r.fig, cap: r.cap, paras: [r.text], tags: r.tags }));
+    D.papers.forEach(p => add({ type: 'papers', kind: 'White paper', title: p.title, sub: p.sub, fig: p.fig, cap: p.cap, paras: ['Summary: ' + p.summary], tags: p.tags, url: p.url, linkLabel: 'Read the white paper (PDF) ↗' }));
+    add({ type: 'papers', title: C.exploreTitle, paras: [C.explore], url: '#contact', linkLabel: 'Connect with Us' });
+    add({ type: 'company', title: C.aboutTitle, paras: ['A world where compute is abundant, democratized and accessible to everyone.', C.aboutLine] });
+    add({ type: 'company', title: C.valuesTitle, paras: [C.valuesIntro] });
+    D.values.forEach(v => add({ type: 'company', kind: 'Value', title: v.k, paras: [v.body] }));
+    add({ type: 'company', title: C.discoverTitle, paras: [C.discover], url: '#contact', linkLabel: 'Engage with our experts' });
+    add({ type: 'company', title: 'Contact', paras: [C.reach, 'Telephone: ' + D.contact.phone, 'E-mail: ' + D.contact.email, 'Location: ' + D.contact.location], url: '#contact', linkLabel: 'Send a message' });
+    return out;
+  }
+  snapshot() { this._rects = {}; if (!this._grid) return; this._grid.querySelectorAll('[data-card]').forEach(el => { this._rects[el.getAttribute('data-card')] = el.getBoundingClientRect(); }); }
+  componentDidUpdate() {
+    if (!this._rects || !this._grid) return; const R = this._rects; this._rects = null;
+    this._grid.querySelectorAll('[data-card]').forEach(el => {
+      const a = R[el.getAttribute('data-card')]; if (!a) return; const b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+      if (!dx && !dy) return;
+      el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 550, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    });
+  }
+  toggleTag(k) { this.snapshot(); this.setState(s => ({ tags: s.tags.includes(k) ? s.tags.filter(t => t !== k) : s.tags.concat([k]) })); }
+  setType(k) { this.snapshot(); this.setState({ type: k }); }
+  renderVals() {
+    if (!this._cards || !this._cards.length) this._cards = this.buildCards();
+    const st = this.state, all = this._cards, D = window.HYPHA_DATA || { os: [] };
+    const label = Object.fromEntries(this.TAGS), typeLabel = Object.fromEntries(this.TYPES);
+    let list = all.filter(c => st.type === 'all' || c.type === st.type).map((c, i) => Object.assign({}, c, { i, sc: c.tags.filter(t => st.tags.includes(t)).length }));
+    if (st.tags.length) list.sort((a, b) => b.sc - a.sc || a.i - b.i);
+    const matchN = list.filter(c => c.sc > 0).length;
+    const openIdx = st.open == null ? -1 : list.findIndex(c => c.id === st.open);
+    const o = openIdx >= 0 ? list[openIdx] : null;
+    const form = window.HYPHA_FORM ? window.HYPHA_FORM(this) : {};
+    const tagLine = st.tags.map(t => label[t]).join(', ');
+    return Object.assign({
+      goHome: () => this.setType('basics'), goVision: () => this.setType('vision'), goPapers: () => this.setType('papers'), goCompany: () => this.setType('company'),
+      profile: this.TAGS.map(([k, l]) => { const on = st.tags.includes(k); return { label: l, mark: on ? '✓' : '+', bg: on ? '#6fd6d2' : 'transparent', fg: on ? '#101216' : '#e9ebee', border: on ? '#6fd6d2' : '#2a2e36', onClick: () => this.toggleTag(k) }; }),
+      types: this.TYPES.map(([k, l]) => ({ label: l, count: k === 'all' ? all.length : all.filter(c => c.type === k).length, bg: st.type === k ? '#e9ebee' : 'transparent', fg: st.type === k ? '#101216' : '#9aa0a9', onClick: () => this.setType(k) })),
+      summary: st.tags.length ? `${matchN} of ${list.length} items match your environment` : `${list.length} items · select your environment to re-sort`,
+      gridRef: this.gridRef,
+      cards: list.map(c => { const txt = c.paras.join(' '); const dim = st.tags.length && !c.sc;
+        return { id: c.id, title: c.title, fig: c.fig || '', typeLabel: c.kind || typeLabel[c.type], typeColor: c.type === 'proof' || c.type === 'papers' ? '#6fd6d2' : '#9aa0a9',
+          preview: c.title === txt ? '' : (txt.length > 150 ? txt.slice(0, 150).trim() + '…' : txt),
+          matches: c.tags.filter(t => st.tags.includes(t)).map(t => label[t]), score: st.tags.length ? (c.sc ? '●'.repeat(c.sc) : '') : '',
+          opacity: dim ? .38 : 1, border: c.sc ? '#6fd6d2' : '#2a2e36', onClick: () => this.setState({ open: c.id }) }; }),
+      hasOpen: !!o, os: D.os,
+      open: o ? { typeLabel: o.kind || typeLabel[o.type], title: o.title, sub: o.sub || '', fig: o.fig || '', cap: o.cap || '', paras: o.paras.filter(p => p !== o.title || o.paras.length > 1 || o.kind !== 'What HYPHA Does'), url: o.url || '', linkLabel: o.linkLabel || '', target: (o.url || '').startsWith('#') ? '_self' : '_blank', isOS: !!o.isOS } : { paras: [] },
+      close: () => this.setState({ open: null }),
+      prev: () => openIdx >= 0 && this.setState({ open: list[(openIdx - 1 + list.length) % list.length].id }),
+      next: () => openIdx >= 0 && this.setState({ open: list[(openIdx + 1) % list.length].id }),
+      hasTags: st.tags.length > 0, tagLine,
+      notSent: !st.sent
+    }, form);
+  }
+}
+</script>
+</body>
+</html>

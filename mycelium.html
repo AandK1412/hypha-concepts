@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Mycelium · HYPHA concepts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="hypha-data.js"></script>
+<style>
+html{scroll-behavior:smooth}*{box-sizing:border-box}
+body{margin:0;background:#0e0d0b;color:#ece8df;font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#c5e36b;text-decoration:none}a:hover{color:#ece8df}
+input,textarea,button{font:inherit;color:inherit}
+</style>
+</helmet>
+<div style="min-height:100vh">
+  <nav style="position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:18px clamp(20px,4vw,48px);background:linear-gradient(#0e0d0bf2,#0e0d0b00)">
+    <a href="#top" style="color:#ece8df;font-weight:600;font-size:18px;letter-spacing:-0.01em">TKT, Inc</a>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em">
+      <a href="#hypha" style="color:#a39d90" style-hover="color:#ece8df">Hypha</a>
+      <a href="#vision" style="color:#a39d90" style-hover="color:#ece8df">The HYPHA Vision</a>
+      <a href="#results" style="color:#a39d90" style-hover="color:#ece8df">Results</a>
+      <a href="#papers" style="color:#a39d90" style-hover="color:#ece8df">White Papers</a>
+      <a href="#about" style="color:#a39d90" style-hover="color:#ece8df">About TKT, Inc.</a>
+      <a href="#contact" style="color:#c5e36b" style-hover="color:#ece8df">Contact</a>
+    </div>
+  </nav>
+
+  <header id="top" style="position:relative;height:100vh;min-height:640px;overflow:hidden;border-bottom:1px solid #2a2823">
+    <canvas data-fabric="1" ref="{{ canvasRef }}" style="position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;display:block"></canvas>
+    <div style="position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;padding:0 clamp(20px,4vw,48px) 64px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c5e36b">Inspired by mushroom hyphae to optimize compute resources</div>
+      <h1 style="margin:0;font-size:clamp(52px,9vw,128px);line-height:.9;letter-spacing:-0.045em;font-weight:500;max-width:900px">Innovative Compute Harvesting</h1>
+      <p style="margin:0;font-size:clamp(18px,2vw,22px);color:#a39d90;max-width:520px">Leverage nature-inspired technology for scalable computing.</p>
+      <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+        <a href="#contact" style="pointer-events:auto;background:#c5e36b;color:#0e0d0b;padding:14px 22px;border-radius:999px;font-weight:600" style-hover="background:#ece8df;color:#0e0d0b">Get Started</a>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#a39d90">Click anywhere to connect a machine — {{ nodes }} nodes in the fabric</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="hypha" style="padding:120px clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px;max-width:1320px;margin:0 auto">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a39d90">01 — The organism</div>
+      <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:500;letter-spacing:-0.03em">What is a hypha?</h2>
+      <p style="margin:0;font-size:19px;line-height:1.6;color:#cfcabe;text-wrap:pretty">A hypha is a microscopic, thread-like cell that grows and connects with others to form mycelium—the vast, interconnected network underlying fungi. Throughout forests, these networks link fungi and plants, enabling the exchange of nutrients and information while strengthening the resilience of the ecosystem.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c5e36b">02 — The engine</div>
+      <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:500;letter-spacing:-0.03em">What is HYPHA?</h2>
+      <p style="margin:0;font-size:19px;line-height:1.6;color:#cfcabe;text-wrap:pretty">HYPHA is a lightweight execution layer that intertwines existing computing resources into a unified compute fabric—expanding processing capability without requiring new hardware and redefining access to high-performance computing and what becomes possible with it.</p>
+    </div>
+  </section>
+
+  <section style="padding:0 clamp(20px,4vw,48px) 120px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+    <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em;max-width:860px">The Future of Distributed Computing with Nature-Inspired Tech</h2>
+    <p style="margin:0;font-size:19px;line-height:1.6;color:#cfcabe;max-width:860px;text-wrap:pretty">Hypha turns existing compatible hardware — laptops, workstations, servers, mixed CPU and GPU fleets — into a single self-managing processing fabric. HYPHA runs alongside the systems already in place (COBOL, Pandas, Spark, Kubernetes, plain Python) and removes the execution friction that makes those systems expensive to scale. HYPHA optimizes resource distribution, leveraging existing resources and structures efficiently, and potentially reducing the need for additional hardware to meet your compute needs.</p>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a39d90">Hover a system — HYPHA runs alongside it</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <sc-for list="{{ systems }}" as="s" hint-placeholder-count="5">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:14px;padding:10px 16px;border:1px solid #3a372f;border-radius:999px;color:#cfcabe;transition:all .2s" style-hover="border-color:#c5e36b;color:#0e0d0b;background:#c5e36b">{{ s }}</span>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1px;background:#2a2823;border:1px solid #2a2823">
+      <div style="background:#0e0d0b;padding:32px;display:flex;flex-direction:column;gap:12px" style-hover="background:#16150f">
+        <h3 style="margin:0;font-size:24px;font-weight:500">Biomimetic Design</h3>
+        <p style="margin:0;color:#a39d90;font-size:17px;line-height:1.5">Utilizing the structure of mushroom hyphae for efficient compute harvesting.</p>
+      </div>
+      <div style="background:#0e0d0b;padding:32px;display:flex;flex-direction:column;gap:12px" style-hover="background:#16150f">
+        <h3 style="margin:0;font-size:24px;font-weight:500">Scalable Architecture</h3>
+        <p style="margin:0;color:#a39d90;font-size:17px;line-height:1.5">Designed to utilize what you have today and grow efficiently with your organizational compute needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision" style="padding:120px clamp(20px,4vw,48px);border-top:1px solid #2a2823;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c5e36b">The HYPHA Vision — HYPHA Distributed Compute for the Real World</div>
+    <p style="margin:0;font-size:clamp(34px,5vw,68px);line-height:1.02;letter-spacing:-0.035em;font-weight:500;max-width:1100px;text-wrap:balance">A world where compute is abundant, democratized, and accessible to everyone.</p>
+    <p style="margin:0;font-size:19px;line-height:1.6;color:#cfcabe;max-width:760px;text-wrap:pretty">HYPHA is building a distributed compute fabric from the hardware the world already owns—connecting existing processors, systems, and devices so their available resources can work together. By breaking down the barriers between hardware, operating systems, and locations, HYPHA transforms computing resources into accessible shared capacity, creating a path toward a more open, resilient, and sovereign compute future.</p>
+  </section>
+
+  <section id="does" style="padding:0 clamp(20px,4vw,48px) 120px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+    <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em">What HYPHA Does</h2>
+    <div style="display:flex;flex-direction:column;border-top:1px solid #2a2823">
+      <sc-for list="{{ does }}" as="d" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:64px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid #2a2823;color:#a39d90;transition:color .2s,padding .2s" style-hover="color:#ece8df;padding-left:12px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#c5e36b;padding-top:6px">{{ d.n }}</span>
+          <span style="font-size:clamp(19px,2vw,24px);line-height:1.35">{{ d.text }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="results" style="padding:120px clamp(20px,4vw,48px);background:#c5e36b;color:#0e0d0b">
+    <div style="max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+        <h2 style="margin:0;font-size:clamp(36px,5vw,64px);font-weight:500;letter-spacing:-0.04em">Verified Results</h2>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">Select a workload</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px;align-items:start">
+        <div style="display:flex;flex-direction:column;border-top:1px solid #0e0d0b">
+          <sc-for list="{{ results }}" as="r" hint-placeholder-count="4">
+            <button onClick="{{ r.onClick }}" style="all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid #0e0d0b;font-size:20px;font-weight:{{ r.weight }};opacity:{{ r.opacity }}" style-hover="opacity:1">
+              <span>{{ r.k }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:13px;padding-top:4px">{{ r.marker }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:18px;min-height:320px">
+          <div style="font-size:clamp(72px,12vw,168px);line-height:.85;letter-spacing:-0.06em;font-weight:500">{{ cur.fig }}</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase">{{ cur.cap }}</div>
+          <p style="margin:0;font-size:20px;line-height:1.5;max-width:620px;text-wrap:pretty"><strong>{{ cur.k }}:</strong> {{ cur.text }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" style="padding:120px clamp(20px,4vw,48px);max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em">Why HYPHA Matters</h2>
+      <sc-for list="{{ why }}" as="w" hint-placeholder-count="3">
+        <p style="margin:0;font-size:18px;line-height:1.55;color:#cfcabe;padding-left:20px;border-left:1px solid #3a372f">{{ w }}</p>
+      </sc-for>
+    </div>
+    <p style="margin:0;font-size:clamp(26px,3vw,38px);line-height:1.2;letter-spacing:-0.02em;font-weight:500;align-self:center;text-wrap:pretty">HYPHA helps organizations get more from the compute resources they already have by removing traditional hardware and operating system boundaries.</p>
+  </section>
+
+  <section id="pillars" style="padding:0 clamp(20px,4vw,48px) 120px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;border-top:1px solid #2a2823">
+    <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="5">
+      <div onClick="{{ p.onClick }}" onMouseEnter="{{ p.onClick }}" style="cursor:pointer;border-bottom:1px solid #2a2823;padding:28px 0;display:grid;grid-template-columns:64px 1fr;gap:16px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:{{ p.numColor }};padding-top:12px">{{ p.n }}</span>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <h3 style="margin:0;font-size:clamp(28px,4vw,56px);font-weight:500;letter-spacing:-0.035em;color:{{ p.color }};transition:color .25s">{{ p.k }}</h3>
+          <sc-if value="{{ p.active }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0;font-size:18px;line-height:1.6;color:#cfcabe;max-width:760px">{{ p.body }}</p>
+            <sc-if value="{{ p.isOS }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <sc-for list="{{ os }}" as="o" hint-placeholder-count="7">
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:6px 12px;border:1px solid #c5e36b;color:#c5e36b;border-radius:999px">{{ o }}</span>
+                </sc-for>
+              </div>
+            </sc-if>
+          </sc-if>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <section id="papers" style="padding:120px clamp(20px,4vw,48px);border-top:1px solid #2a2823;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+    <div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c5e36b">White Papers</div>
+      <h2 style="margin:0;font-size:clamp(36px,5vw,64px);font-weight:500;letter-spacing:-0.04em">HYPHA</h2>
+      <p style="margin:0;font-size:19px;line-height:1.55;color:#cfcabe">A practical, low cost path to distributed autonomy. Request to read one of the White Papers below to learn more about HYPHA.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;border-top:1px solid #2a2823">
+      <sc-for list="{{ papers }}" as="p" hint-placeholder-count="7">
+        <div style="border-bottom:1px solid #2a2823">
+          <button onClick="{{ p.onClick }}" style="all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:grid;grid-template-columns:64px 1fr auto;gap:16px;padding:24px 0;align-items:baseline" style-hover="color:#c5e36b">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#a39d90">{{ p.n }}</span>
+            <span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-0.02em">{{ p.title }}</span><span style="font-size:15px;color:#a39d90">{{ p.sub }}</span></span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:18px;color:#c5e36b">{{ p.sign }}</span>
+          </button>
+          <sc-if value="{{ p.open }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:64px 1fr;gap:16px;padding:0 0 32px">
+              <span></span>
+              <div style="display:flex;flex-direction:column;gap:20px;max-width:780px">
+                <p style="margin:0;font-size:17px;line-height:1.65;color:#cfcabe"><strong style="color:#ece8df">Summary:</strong> {{ p.summary }}</p>
+                <a href="{{ p.url }}" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase">Read the white paper (PDF) →</a>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="about" style="padding:120px clamp(20px,4vw,48px);border-top:1px solid #2a2823;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+    <div style="display:flex;flex-direction:column;gap:20px;max-width:900px">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c5e36b">About TKT, Inc.</div>
+      <h2 style="margin:0;font-size:clamp(44px,7vw,96px);font-weight:500;letter-spacing:-0.045em;line-height:.95">Inspired by Nature</h2>
+      <p style="margin:0;font-size:22px;line-height:1.45">A world where compute is abundant, democratized and accessible to everyone.</p>
+      <p style="margin:0;font-size:19px;line-height:1.55;color:#cfcabe">HYPHA is redefining who gets access to high-performance computing-and what becomes possible because of it.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <h3 style="margin:0;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-0.02em">The Values Shaping TKT’s Mission</h3>
+      <p style="margin:0;font-size:18px;line-height:1.55;color:#cfcabe;max-width:760px">At TKT, Inc, our guiding values emphasize innovation drawn from natural principles and delivering scalable technology that empowers our clients.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:#2a2823;border:1px solid #2a2823">
+        <sc-for list="{{ values }}" as="v" hint-placeholder-count="3">
+          <div style="background:#0e0d0b;padding:32px;display:flex;flex-direction:column;gap:12px;min-height:200px" style-hover="background:#c5e36b;color:#0e0d0b">
+            <h4 style="margin:0;font-size:26px;font-weight:500">{{ v.k }}</h4>
+            <p style="margin:0;font-size:17px;line-height:1.5">{{ v.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding:120px clamp(20px,4vw,48px) 80px;border-top:1px solid #2a2823;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:72px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px">
+      <div style="display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;font-size:24px;font-weight:500">Experience HYPHA with TKT, Inc</h3><p style="margin:0;color:#a39d90;font-size:17px;line-height:1.5">Leverage TKT, Inc’s innovative compute harvesting program to scale your distributed resources efficiently. Discover the new future of computing today.</p></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;font-size:24px;font-weight:500">Discover HYPHA</h3><p style="margin:0;color:#a39d90;font-size:17px;line-height:1.5">Engage with our experts to understand the power of our technology. See how we are creating the future of distributed computing.</p></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;font-size:24px;font-weight:500">Explore How HYPHA Can Transform Your Compute Power</h3><p style="margin:0;color:#a39d90;font-size:17px;line-height:1.5">Connect with us to discover custom compute harvesting solutions designed for your operational growth.</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px">
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <h2 style="margin:0;font-size:clamp(30px,3.6vw,48px);font-weight:500;letter-spacing:-0.03em;line-height:1.05">Reach out for consultations, partnerships, or support with our services.</h2>
+        <div style="display:flex;flex-direction:column;gap:14px;font-size:18px">
+          <div style="display:flex;gap:16px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#a39d90;width:96px;padding-top:4px">TELEPHONE</span><a href="tel:+18049642629">1 (804) 964-2629</a></div>
+          <div style="display:flex;gap:16px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#a39d90;width:96px;padding-top:4px">E-MAIL</span><a href="mailto:info@tktconnect.net">info@tktconnect.net</a></div>
+          <div style="display:flex;gap:16px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#a39d90;width:96px;padding-top:4px">LOCATION</span><span>Danville, Virginia</span></div>
+        </div>
+      </div>
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid #c5e36b;padding:40px;display:flex;align-items:center;font-size:24px;color:#c5e36b">Your email app should open with your message. Press send there to finish.</div>
+      </sc-if>
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ onSubmit }}" noValidate="{{ true }}" style="display:flex;flex-direction:column;gap:22px">
+          <label style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#a39d90">NAME*</span><input value="{{ form.name }}" onChange="{{ onName }}" style="background:transparent;border:0;border-bottom:1px solid #3a372f;padding:10px 0;font-size:18px;outline:none" style-focus="border-bottom-color:#c5e36b"><span style="font-size:13px;color:#e8866b">{{ errors.name }}</span></label>
+          <label style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#a39d90">E-MAIL*</span><input value="{{ form.email }}" onChange="{{ onEmail }}" style="background:transparent;border:0;border-bottom:1px solid #3a372f;padding:10px 0;font-size:18px;outline:none" style-focus="border-bottom-color:#c5e36b"><span style="font-size:13px;color:#e8866b">{{ errors.email }}</span></label>
+          <label style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#a39d90">MESSAGE*</span><textarea value="{{ form.message }}" onChange="{{ onMessage }}" rows="4" style="background:transparent;border:0;border-bottom:1px solid #3a372f;padding:10px 0;font-size:18px;outline:none;resize:vertical" style-focus="border-bottom-color:#c5e36b"></textarea><span style="font-size:13px;color:#e8866b">{{ errors.message }}</span></label>
+          <label style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:#a39d90;cursor:pointer"><input type="checkbox" checked="{{ form.consent }}" onChange="{{ onConsent }}" style="accent-color:#c5e36b;margin-top:4px"><span>I hereby agree that this data will be stored and processed for the purpose of establishing contact. I am aware that I can revoke my consent at any time.* <span style="color:#e8866b">{{ errors.consent }}</span></span></label>
+          <sc-if value="{{ showSummary }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;color:#e8866b">* Please fill in all the required fields.</span></sc-if>
+          <button type="submit" style="align-self:flex-start;background:#c5e36b;color:#0e0d0b;border:0;padding:14px 28px;border-radius:999px;font-weight:600;cursor:pointer" style-hover="background:#ece8df">Send</button>
+        </form>
+      </sc-if>
+    </div>
+  </section>
+
+  <footer style="padding:28px clamp(20px,4vw,48px);border-top:1px solid #2a2823;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:12px;color:#a39d90">
+    <span>©Copyright. All rights reserved. Patent Pending.</span>
+    <a href="https://www.tktconnect.net/privacy-policy/" target="_blank" style="color:#a39d90" style-hover="color:#ece8df">Privacy Policy</a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = Object.assign({ nodes: 0, result: 0, pillar: 0, paper: 0 }, window.HYPHA_FORM_STATE ? window.HYPHA_FORM_STATE() : { form: { name: '', email: '', message: '', consent: false }, errors: { name: '', email: '', message: '', consent: '' }, sent: false, tried: false });
+  canvasRef = (el) => { if (el) this._cv = el; };
+  componentDidMount() {
+    if (!window.HYPHA_DATA) this._w = setInterval(() => { if (window.HYPHA_DATA) { clearInterval(this._w); this.forceUpdate(); } }, 50);
+    this.initCanvas();
+  }
+  componentWillUnmount() { clearInterval(this._wd); if (this._ro) this._ro.disconnect(); clearInterval(this._w); cancelAnimationFrame(this._raf); window.removeEventListener('resize', this._fit); }
+  initCanvas() {
+    let c = null, ctx = null, W = 0, H = 0;
+    const fit = () => { if (!c) return; const r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1; W = r.width; H = r.height; c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+    this._fit = fit; window.addEventListener('resize', fit);
+    const kinds = ['laptop', 'workstation', 'server', 'GPU', 'CPU', 'NPU', 'TPU'];
+    const nodes = [], edges = []; let mouse = null;
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const edge = (a, b) => { const e = { a, b, o1: rnd(-.3, .3), o2: rnd(-.3, .3), p: 0, sp: rnd(.006, .014), pulses: [], br: [] }; for (let i = 0; i < 3; i++) e.br.push({ t: rnd(.15, .85), ang: rnd(-1.3, 1.3) , len: rnd(10, 36) }); edges.push(e); };
+    const pt = (e, t) => {
+      const ax = e.a.fx * W, ay = e.a.fy * H, bx = e.b.fx * W, by = e.b.fy * H, dx = bx - ax, dy = by - ay;
+      const c1x = ax + dx * .33 - dy * e.o1, c1y = ay + dy * .33 + dx * e.o1, c2x = ax + dx * .66 - dy * e.o2, c2y = ay + dy * .66 + dx * e.o2, u = 1 - t;
+      return { x: u*u*u*ax + 3*u*u*t*c1x + 3*u*t*t*c2x + t*t*t*bx, y: u*u*u*ay + 3*u*u*t*c1y + 3*u*t*t*c2y + t*t*t*by };
+    };
+    const add = (fx, fy, kind) => {
+      if (nodes.length >= 48) return;
+      const n = { fx, fy, kind: kind || kinds[Math.floor(Math.random() * kinds.length)], born: performance.now() };
+      nodes.map(m => ({ m, d: Math.hypot((m.fx - fx) * (W || 16), (m.fy - fy) * (H || 9)) })).sort((a, b) => a.d - b.d).slice(0, nodes.length > 4 ? 3 : 2).forEach(o => edge(o.m, n));
+      nodes.push(n); this.setState({ nodes: nodes.length });
+    };
+    [[.58,.28,'server'],[.74,.18,'GPU'],[.88,.34,'workstation'],[.66,.5,'laptop'],[.84,.62,'server'],[.95,.12,'NPU'],[.52,.62,'CPU'],[.96,.5,'laptop'],[.72,.8,'workstation']].forEach(s => add(s[0], s[1], s[2]));
+    const onMove = ev => { const r = c.getBoundingClientRect(); mouse = { x: ev.clientX - r.left, y: ev.clientY - r.top }; };
+    const onLeave = () => { mouse = null; };
+    const onClick = ev => { const r = c.getBoundingClientRect(); add((ev.clientX - r.left) / W, (ev.clientY - r.top) / H); };
+    const bind = (el) => {
+      if (c) { c.removeEventListener('mousemove', onMove); c.removeEventListener('mouseleave', onLeave); c.removeEventListener('click', onClick); }
+      if (this._ro) this._ro.disconnect();
+      c = el; ctx = el.getContext('2d'); W = 0; H = 0;
+      el.addEventListener('mousemove', onMove); el.addEventListener('mouseleave', onLeave); el.addEventListener('click', onClick);
+      if (window.ResizeObserver) { this._ro = new ResizeObserver(fit); this._ro.observe(el); }
+      fit();
+    };
+    const A = '197,227,107';
+    let last = 0;
+    const draw = (now) => {
+      cancelAnimationFrame(this._raf); now = performance.now(); last = now;
+      const cur = (this._cv && this._cv.isConnected) ? this._cv : document.querySelector('canvas[data-fabric]');
+      if (cur && cur !== c) bind(cur);
+      if (!c) { this._raf = requestAnimationFrame(draw); return; }
+      const rr = c.getBoundingClientRect();
+      if (rr.width !== W || rr.height !== H) fit();
+      ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1;
+      edges.forEach(e => {
+        e.p = Math.min(1, e.p + e.sp);
+        ctx.strokeStyle = `rgba(${A},.38)`; ctx.beginPath();
+        const steps = 40, lim = Math.floor(steps * e.p);
+        for (let i = 0; i <= lim; i++) { const q = pt(e, i / steps); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(${A},.16)`;
+        e.br.forEach(b => { if (e.p < b.t) return; const q = pt(e, b.t), q2 = pt(e, b.t + .01), ang = Math.atan2(q2.y - q.y, q2.x - q.x) + b.ang, l = b.len * Math.min(1, (e.p - b.t) * 3); ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x + Math.cos(ang) * l, q.y + Math.sin(ang) * l); ctx.stroke(); });
+        if (e.p >= 1 && Math.random() < .01) e.pulses.push({ t: 0, f: Math.random() < .5 });
+        ctx.fillStyle = `rgba(${A},.95)`;
+        e.pulses = e.pulses.filter(u => { u.t += .012; const q = pt(e, u.f ? u.t : 1 - u.t); ctx.beginPath(); ctx.arc(q.x, q.y, 2, 0, 7); ctx.fill(); return u.t < 1; });
+      });
+      if (mouse && nodes.length) {
+        let best = null, bd = 1e9; nodes.forEach(n => { const d = Math.hypot(n.fx * W - mouse.x, n.fy * H - mouse.y); if (d < bd) { bd = d; best = n; } });
+        const x0 = best.fx * W, y0 = best.fy * H, mx = (x0 + mouse.x) / 2 + Math.sin(now / 300) * 18, my = (y0 + mouse.y) / 2 + Math.cos(now / 340) * 18;
+        ctx.setLineDash([3, 5]); ctx.strokeStyle = `rgba(${A},.6)`; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, mouse.x, mouse.y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = `rgba(${A},.8)`; ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 6, 0, 7); ctx.stroke();
+      }
+      ctx.font = '10px "JetBrains Mono", monospace';
+      nodes.forEach(n => {
+        const x = n.fx * W, y = n.fy * H, age = Math.min(1, (now - n.born) / 600);
+        ctx.fillStyle = `rgba(${A},.12)`; ctx.beginPath(); ctx.arc(x, y, 16 * age, 0, 7); ctx.fill();
+        ctx.fillStyle = '#ece8df'; ctx.beginPath(); ctx.arc(x, y, 3.5 * age, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(236,232,223,.5)'; ctx.fillText(n.kind.toUpperCase(), x + 10, y - 8);
+      });
+      this._raf = requestAnimationFrame(draw);
+    };
+    this._raf = requestAnimationFrame(draw);
+    this._wd = setInterval(() => { if (performance.now() - last > 60) draw(); }, 33);
+  }
+  renderVals() {
+    const D = window.HYPHA_DATA || { systems: [], does: [], results: [{}], why: [], pillars: [], os: [], papers: [], values: [] };
+    const pad = i => String(i + 1).padStart(2, '0');
+    const st = this.state;
+    const form = window.HYPHA_FORM ? window.HYPHA_FORM(this) : {};
+    return Object.assign({
+      canvasRef: this.canvasRef, nodes: st.nodes, systems: D.systems, os: D.os, why: D.why, values: D.values,
+      does: D.does.map((d, i) => ({ n: pad(i), text: d.text })),
+      results: D.results.map((r, i) => ({ k: r.k, weight: i === st.result ? 600 : 400, opacity: i === st.result ? 1 : .55, marker: i === st.result ? '●' : '○', onClick: () => this.setState({ result: i }) })),
+      cur: D.results[st.result] || {},
+      pillars: D.pillars.map((p, i) => ({ n: pad(i), k: p.k, body: p.body, active: i === st.pillar, isOS: p.k === 'OS Independent', color: i === st.pillar ? '#ece8df' : '#5a564c', numColor: i === st.pillar ? '#c5e36b' : '#5a564c', onClick: () => this.state.pillar !== i && this.setState({ pillar: i }) })),
+      papers: D.papers.map((p, i) => ({ n: pad(i), title: p.title, sub: p.sub, summary: p.summary, url: p.url, open: i === st.paper, sign: i === st.paper ? '−' : '+', onClick: () => this.setState({ paper: st.paper === i ? -1 : i }) })),
+      notSent: !st.sent
+    }, form);
+  }
+}
+</script>
+</body>
+</html>
